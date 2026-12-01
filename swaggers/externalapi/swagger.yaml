@@ -26,6 +26,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             type: array
@@ -40,6 +42,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             type: object
@@ -51,6 +55,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             type: object
@@ -62,6 +68,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             type: object
@@ -73,6 +81,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             type: object
@@ -84,6 +94,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             type: object
@@ -108,6 +120,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             type: array
@@ -122,6 +136,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             type: object
@@ -133,6 +149,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             type: object
@@ -144,6 +162,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             type: object
@@ -155,6 +175,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             type: object
@@ -166,6 +188,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             type: object
@@ -190,6 +214,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             $ref: '#/components/schemas/models.Profile'
@@ -201,6 +227,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             type: object
@@ -212,6 +240,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             type: object
@@ -223,6 +253,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             type: object
@@ -234,6 +266,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             type: object
@@ -245,10 +279,12 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             type: object
-        post:
+        put:
             tags:
                 - ExternalAPI
             summary: Частичное обновление профиля
@@ -273,6 +309,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             $ref: '#/components/schemas/models.Profile'
@@ -284,6 +322,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             type: object
@@ -295,6 +335,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             type: object
@@ -306,6 +348,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             type: object
@@ -317,6 +361,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             type: object
@@ -328,11 +374,13 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             type: object
     /api/users/v1/settings:
-        post:
+        put:
             tags:
                 - ExternalAPI
             summary: Частичное обновление настроек
@@ -357,6 +405,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             $ref: '#/components/schemas/models.Settings'
@@ -368,6 +418,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             type: object
@@ -379,6 +431,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             type: object
@@ -390,6 +444,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             type: object
@@ -401,6 +457,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             type: object
@@ -412,6 +470,8 @@ paths:
                                 allOf:
                                     - $ref: '#/components/schemas/models.ResponseMeta'
                                     - type: object
+                                      required:
+                                        - data
                                       properties:
                                         data:
                                             type: object
@@ -419,6 +479,16 @@ components:
     schemas:
         models.CarCard:
             type: object
+            required:
+                - carId
+                - mark
+                - model
+                - buildYear
+                - price
+                - kilometre
+                - condition
+                - color
+                - coverImage
             properties:
                 buildYear:
                     type: number
@@ -456,6 +526,8 @@ components:
             allOf:
                 - $ref: '#/components/schemas/models.CarCard'
                 - type: object
+                  required:
+                    - favoritedAt
                   properties:
                     favoritedAt:
                         type: string
@@ -464,12 +536,26 @@ components:
             allOf:
                 - $ref: '#/components/schemas/models.CarCard'
                 - type: object
+                  required:
+                    - createdAt
                   properties:
                     createdAt:
                         type: string
                         format: date-time
         models.Profile:
             type: object
+            required:
+                - userId
+                - email
+                - name
+                - middleName
+                - surname
+                - phone
+                - photoPath
+                - age
+                - city
+                - address
+                - settings
             properties:
                 address:
                     oneOf:
@@ -545,6 +631,10 @@ components:
                         - nullable: true
         models.ResponseMeta:
             type: object
+            required:
+                - error
+                - errorText
+                - additionalErrors
             properties:
                 additionalErrors:
                     type: object
@@ -556,6 +646,9 @@ components:
                     type: string
         models.Settings:
             type: object
+            required:
+                - darkMode
+                - privateData
             properties:
                 darkMode:
                     type: boolean

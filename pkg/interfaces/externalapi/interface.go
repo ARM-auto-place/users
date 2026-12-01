@@ -54,7 +54,7 @@ type ExternalAPI interface {
 	// @tg summary=`Избранные автомобили пользователя`
 	GetFavoriteCars(ctx context.Context, userID uuid.UUID) (cars []models.FavoriteCar, err error)
 
-	// @tg http-method=POST
+	// @tg http-method=PUT
 	// @tg http-path=/v1/profile
 	// @tg http-headers=userID|X-User-Id
 	// @tg userID.tags=json:-
@@ -65,7 +65,7 @@ type ExternalAPI interface {
 	// @tg summary=`Частичное обновление профиля`
 	UpdateProfile(ctx context.Context, userID uuid.UUID, profilePatch models.ProfilePatch) (profile models.Profile, err error)
 
-	// @tg http-method=POST
+	// @tg http-method=PUT
 	// @tg http-path=/v1/settings
 	// @tg settingsPatch.tags=json:inline
 	// @tg http-headers=userID|X-User-Id

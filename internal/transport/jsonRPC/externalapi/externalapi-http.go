@@ -41,6 +41,6 @@ func (http *httpExternalAPI) SetRoutes(route *fiber.App) {
 	route.Get("/api/users/v1/profile", http.serveGetProfile)
 	route.Get("/api/users/v1/car/my", http.serveGetMyCars)
 	route.Get("/api/users/v1/car/favorite", http.serveGetFavoriteCars)
-	route.Post("/api/users/v1/profile", http.serveUpdateProfile)
-	route.Post("/api/users/v1/settings", http.serveUpdateSettings)
+	route.Put("/api/users/v1/profile", http.serveUpdateProfile)
+	route.Put("/api/users/v1/settings", http.serveUpdateSettings)
 }

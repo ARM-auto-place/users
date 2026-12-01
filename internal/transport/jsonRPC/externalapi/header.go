@@ -43,13 +43,13 @@ func (srv *Server) headersHandler(ctx *fiber.Ctx) error {
 
 func headerValue(src interface{}) (value string) {
 
-	switch src := src.(type) {
+	switch src.(type) {
 	case string:
-		return src
+		return src.(string)
 	case iHeaderValue:
-		return src.Header()
+		return src.(iHeaderValue).Header()
 	case fmt.Stringer:
-		return src.String()
+		return src.(fmt.Stringer).String()
 	default:
 		bytes, _ := json.Marshal(src)
 		return string(bytes)

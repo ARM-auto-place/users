@@ -331,6 +331,62 @@ paths:
                                       properties:
                                         data:
                                             type: object
+    /api/users/v1/sales:
+        get:
+            tags:
+                - ExternalAPI
+            summary: Публичный профиль продавца
+            description: Доступен без авторизации. sellerID — обязательный UUID продавца. Скрытый номер телефона отсутствует в ответе.
+            parameters:
+                - in: query
+                  name: sellerID
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: Successful operation
+                    content:
+                        application/json:
+                            schema:
+                                allOf:
+                                    - $ref: '#/components/schemas/models.ResponseMeta'
+                                    - type: object
+                                      properties:
+                                        data:
+                                            $ref: '#/components/schemas/models.SellerProfile'
+                "400":
+                    description: Bad Request
+                    content:
+                        application/json:
+                            schema:
+                                allOf:
+                                    - $ref: '#/components/schemas/models.ResponseMeta'
+                                    - type: object
+                                      properties:
+                                        data:
+                                            type: object
+                "404":
+                    description: Not Found
+                    content:
+                        application/json:
+                            schema:
+                                allOf:
+                                    - $ref: '#/components/schemas/models.ResponseMeta'
+                                    - type: object
+                                      properties:
+                                        data:
+                                            type: object
+                "500":
+                    description: Internal Server Error
+                    content:
+                        application/json:
+                            schema:
+                                allOf:
+                                    - $ref: '#/components/schemas/models.ResponseMeta'
+                                    - type: object
+                                      properties:
+                                        data:
+                                            type: object
     /api/users/v1/settings:
         post:
             tags:
@@ -554,6 +610,30 @@ components:
                     type: boolean
                 errorText:
                     type: string
+        models.SellerProfile:
+            type: object
+            properties:
+                city:
+                    oneOf:
+                        - type: string
+                        - nullable: true
+                name:
+                    type: string
+                phone:
+                    oneOf:
+                        - type: string
+                        - nullable: true
+                photoPath:
+                    oneOf:
+                        - type: string
+                        - nullable: true
+                surname:
+                    oneOf:
+                        - type: string
+                        - nullable: true
+                userId:
+                    type: string
+                    format: uuid
         models.Settings:
             type: object
             properties:
@@ -577,6 +657,8 @@ components:
         requestExternalAPIGetMyCars:
             type: object
         requestExternalAPIGetProfile:
+            type: object
+        requestExternalAPIGetSellerProfile:
             type: object
         requestExternalAPIUpdateProfile:
             allOf:
@@ -611,6 +693,14 @@ components:
             properties:
                 profile:
                     $ref: '#/components/schemas/models.Profile'
+        responseExternalAPIGetSellerProfile:
+            type: object
+            required:
+                - profile
+            properties:
+                profile:
+                    $ref: '#/components/schemas/models.SellerProfile'
+            description: Доступен без авторизации. sellerID — обязательный UUID продавца. Скрытый номер телефона отсутствует в ответе.
         responseExternalAPIUpdateProfile:
             type: object
             required:

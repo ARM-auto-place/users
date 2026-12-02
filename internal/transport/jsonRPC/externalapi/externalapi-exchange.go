@@ -14,6 +14,14 @@ type responseExternalAPIGetProfile struct {
 	Profile models.Profile `json:"profile,omitempty"`
 }
 
+type requestExternalAPIGetSellerProfile struct {
+	SellerID string `json:"sellerID,omitempty"`
+}
+
+type responseExternalAPIGetSellerProfile struct {
+	Profile models.SellerProfile `json:"profile,omitempty"`
+}
+
 type requestExternalAPIGetMyCars struct {
 	UserID uuid.UUID `json:"-"`
 }

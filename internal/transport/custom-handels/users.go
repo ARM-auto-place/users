@@ -13,6 +13,12 @@ func GetProfile(ctx *fiber.Ctx, svc externalapi.ExternalAPI, id uuid.UUID) error
 	})
 }
 
+func GetSellerProfile(ctx *fiber.Ctx, svc externalapi.ExternalAPI, sellerID string) error {
+	return handle(ctx, func() (any, error) {
+		return svc.GetSellerProfile(ctx.UserContext(), sellerID)
+	})
+}
+
 func GetMyCars(ctx *fiber.Ctx, svc externalapi.ExternalAPI, id uuid.UUID) error {
 	return handle(ctx, func() (any, error) {
 		return svc.GetMyCars(ctx.UserContext(), id)

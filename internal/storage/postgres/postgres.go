@@ -32,6 +32,20 @@ func (s *storage) GetProfile(ctx context.Context, id uuid.UUID) (models.Profile,
 	return scanProfile(row, "get profile")
 }
 
+func (s *storage) GetSellerProfile(ctx context.Context, id uuid.UUID) (profile models.SellerProfile, err error) {
+	ctx, cancel := context.WithTimeout(ctx, defaultTimeout)
+	defer cancel()
+
+	// Read from the primary so a recently hidden phone number is not exposed by replica lag.
+	err = s.users.GetMasterConn().QueryRow(ctx, sqlSelectSellerProfile, id).Scan(
+		&profile.UserID, &profile.Name, &profile.Surname, &profile.PhotoPath, &profile.City, &profile.Phone,
+	)
+	if err != nil {
+		return models.SellerProfile{}, profileError("get seller profile", err)
+	}
+	return profile, nil
+}
+
 func (s *storage) UpdateProfile(ctx context.Context, id uuid.UUID, patch models.ProfilePatch) (models.Profile, error) {
 	payload, err := json.Marshal(patch)
 	if err != nil {

@@ -29,6 +29,16 @@ func (s *usersService) GetProfile(ctx context.Context, id uuid.UUID) (models.Pro
 	return profile, s.storageError(ctx, "get profile", err)
 }
 
+func (s *usersService) GetSellerProfile(ctx context.Context, sellerID string) (models.SellerProfile, error) {
+	id, err := uuid.Parse(sellerID)
+	if err != nil || id == uuid.Nil {
+		return models.SellerProfile{}, customErrors.BadRequest("sellerID must contain a valid UUID")
+	}
+
+	profile, err := s.storage.GetSellerProfile(ctx, id)
+	return profile, s.storageError(ctx, "get seller profile", err)
+}
+
 func (s *usersService) GetMyCars(ctx context.Context, id uuid.UUID) ([]models.MyCar, error) {
 	cars, err := s.storage.GetMyCars(ctx, id)
 	return cars, s.storageError(ctx, "get my cars", err)

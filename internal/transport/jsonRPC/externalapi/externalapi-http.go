@@ -39,6 +39,7 @@ func (http *httpExternalAPI) WithErrorHandler(handler ErrorHandler) *httpExterna
 
 func (http *httpExternalAPI) SetRoutes(route *fiber.App) {
 	route.Get("/api/users/v1/profile", http.serveGetProfile)
+	route.Get("/api/users/v1/sales", http.serveGetSellerProfile)
 	route.Get("/api/users/v1/car/my", http.serveGetMyCars)
 	route.Get("/api/users/v1/car/favorite", http.serveGetFavoriteCars)
 	route.Post("/api/users/v1/profile", http.serveUpdateProfile)

@@ -31,6 +31,28 @@ func (http *httpExternalAPI) serveGetProfile(ctx *fiber.Ctx) (err error) {
 
 	return customhandels.GetProfile(ctx, http.svc, request.UserID)
 }
+func (http *httpExternalAPI) getSellerProfile(ctx context.Context, request requestExternalAPIGetSellerProfile) (response responseExternalAPIGetSellerProfile, err error) {
+
+	response.Profile, err = http.svc.GetSellerProfile(ctx, request.SellerID)
+	if err != nil {
+		if http.errorHandler != nil {
+			err = http.errorHandler(err)
+		}
+	}
+	return
+}
+func (http *httpExternalAPI) serveGetSellerProfile(ctx *fiber.Ctx) (err error) {
+
+	var request requestExternalAPIGetSellerProfile
+
+	if _sellerID := ctx.Query("sellerID"); _sellerID != "" {
+		var sellerID string
+		sellerID = _sellerID
+		request.SellerID = sellerID
+	}
+
+	return customhandels.GetSellerProfile(ctx, http.svc, request.SellerID)
+}
 func (http *httpExternalAPI) getMyCars(ctx context.Context, request requestExternalAPIGetMyCars) (response responseExternalAPIGetMyCars, err error) {
 
 	response.Cars, err = http.svc.GetMyCars(ctx, request.UserID)

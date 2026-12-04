@@ -2,6 +2,7 @@ package custom_handlers
 
 import (
 	externalapi "github.com/ARM-auto-place/users/pkg/interfaces/externalapi"
+	customErrors "github.com/ARM-auto-place/users/pkg/models/errors"
 	"github.com/ARM-auto-place/users/swaggers/externalapi/models"
 	"github.com/gofiber/fiber/v2"
 	"github.com/google/uuid"
@@ -13,7 +14,11 @@ func GetProfile(ctx *fiber.Ctx, svc externalapi.ExternalAPI, id uuid.UUID) error
 	})
 }
 
-func GetSellerProfile(ctx *fiber.Ctx, svc externalapi.ExternalAPI, sellerID string) error {
+func GetSellerProfile(ctx *fiber.Ctx, svc externalapi.ExternalAPI, sellerID uuid.UUID) error {
+	// TG ignores UUID parse errors, so validate the query even if sellerID is non-zero.
+	if err := uuid.Validate(ctx.Query("sellerID")); err != nil {
+		return SendResponse(ctx, nil, customErrors.BadRequest("sellerID must contain a valid UUID"))
+	}
 	return handle(ctx, func() (any, error) {
 		return svc.GetSellerProfile(ctx.UserContext(), sellerID)
 	})

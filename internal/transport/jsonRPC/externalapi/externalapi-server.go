@@ -57,7 +57,7 @@ func (srv *serverExternalAPI) GetProfile(ctx context.Context, userID uuid.UUID) 
 	return srv.getProfile(ctx, userID)
 }
 
-func (srv *serverExternalAPI) GetSellerProfile(ctx context.Context, sellerID string) (profile models.SellerProfile, err error) {
+func (srv *serverExternalAPI) GetSellerProfile(ctx context.Context, sellerID uuid.UUID) (profile models.SellerProfile, err error) {
 	return srv.getSellerProfile(ctx, sellerID)
 }
 

@@ -29,7 +29,7 @@ func (m *accessMiddleware) GetProfile(ctx context.Context, id uuid.UUID) (models
 	return m.next.GetProfile(ctx, id)
 }
 
-func (m *accessMiddleware) GetSellerProfile(ctx context.Context, sellerID string) (models.SellerProfile, error) {
+func (m *accessMiddleware) GetSellerProfile(ctx context.Context, sellerID uuid.UUID) (models.SellerProfile, error) {
 	return m.next.GetSellerProfile(ctx, sellerID)
 }
 

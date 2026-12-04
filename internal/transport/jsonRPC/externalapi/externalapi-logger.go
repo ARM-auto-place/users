@@ -42,7 +42,7 @@ func (m loggerExternalAPI) GetProfile(ctx context.Context, userID uuid.UUID) (pr
 	return m.next.GetProfile(ctx, userID)
 }
 
-func (m loggerExternalAPI) GetSellerProfile(ctx context.Context, sellerID string) (profile models.SellerProfile, err error) {
+func (m loggerExternalAPI) GetSellerProfile(ctx context.Context, sellerID uuid.UUID) (profile models.SellerProfile, err error) {
 	logger := log.Ctx(ctx).With().Str("service", "ExternalAPI").Str("method", "getSellerProfile").Logger()
 	defer func(_begin time.Time) {
 		logHandle := func(ev *zerolog.Event) {

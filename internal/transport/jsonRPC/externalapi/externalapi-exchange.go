@@ -15,7 +15,7 @@ type responseExternalAPIGetProfile struct {
 }
 
 type requestExternalAPIGetSellerProfile struct {
-	SellerID string `json:"sellerID,omitempty"`
+	SellerID uuid.UUID `json:"sellerID,omitempty"`
 }
 
 type responseExternalAPIGetSellerProfile struct {

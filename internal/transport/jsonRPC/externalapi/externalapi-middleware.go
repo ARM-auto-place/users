@@ -10,7 +10,7 @@ import (
 )
 
 type ExternalAPIGetProfile func(ctx context.Context, userID uuid.UUID) (profile models.Profile, err error)
-type ExternalAPIGetSellerProfile func(ctx context.Context, sellerID string) (profile models.SellerProfile, err error)
+type ExternalAPIGetSellerProfile func(ctx context.Context, sellerID uuid.UUID) (profile models.SellerProfile, err error)
 type ExternalAPIGetMyCars func(ctx context.Context, userID uuid.UUID) (cars []models.MyCar, err error)
 type ExternalAPIGetFavoriteCars func(ctx context.Context, userID uuid.UUID) (cars []models.FavoriteCar, err error)
 type ExternalAPIUpdateProfile func(ctx context.Context, userID uuid.UUID, profilePatch models.ProfilePatch) (profile models.Profile, err error)

@@ -35,14 +35,14 @@ type ExternalAPI interface {
 	GetProfile(ctx context.Context, userID uuid.UUID) (profile models.Profile, err error)
 
 	// @tg http-method=GET
-	// @tg http-path=/v1/sales
+	// @tg http-path=/v1/seller
 	// @tg http-args=sellerID|sellerID
 	// @tg log-skip=sellerID,response
 	// @tg http-response=github.com/ARM-auto-place/users/internal/transport/custom-handels:GetSellerProfile
 	// @tg 200=github.com/ARM-auto-place/users/swaggers/externalapi/models:SellerProfileResponse
 	// @tg summary=`Публичный профиль продавца`
 	// @tg desc=`Доступен без авторизации. sellerID — обязательный UUID продавца. Скрытый номер телефона отсутствует в ответе.`
-	GetSellerProfile(ctx context.Context, sellerID string) (profile models.SellerProfile, err error)
+	GetSellerProfile(ctx context.Context, sellerID uuid.UUID) (profile models.SellerProfile, err error)
 
 	// @tg http-method=GET
 	// @tg http-path=/v1/car/my

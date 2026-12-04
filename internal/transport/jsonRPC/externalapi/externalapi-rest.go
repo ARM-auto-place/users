@@ -46,8 +46,8 @@ func (http *httpExternalAPI) serveGetSellerProfile(ctx *fiber.Ctx) (err error) {
 	var request requestExternalAPIGetSellerProfile
 
 	if _sellerID := ctx.Query("sellerID"); _sellerID != "" {
-		var sellerID string
-		sellerID = _sellerID
+		var sellerID uuid.UUID
+		sellerID, _ = uuid.Parse(_sellerID)
 		request.SellerID = sellerID
 	}
 

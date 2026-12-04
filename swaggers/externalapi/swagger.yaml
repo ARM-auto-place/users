@@ -331,7 +331,7 @@ paths:
                                       properties:
                                         data:
                                             type: object
-    /api/users/v1/sales:
+    /api/users/v1/seller:
         get:
             tags:
                 - ExternalAPI
@@ -342,6 +342,7 @@ paths:
                   name: sellerID
                   schema:
                     type: string
+                    format: uuid
             responses:
                 "200":
                     description: Successful operation

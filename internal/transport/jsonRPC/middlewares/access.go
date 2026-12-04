@@ -29,6 +29,10 @@ func (m *accessMiddleware) GetProfile(ctx context.Context, id uuid.UUID) (models
 	return m.next.GetProfile(ctx, id)
 }
 
+func (m *accessMiddleware) GetSellerProfile(ctx context.Context, sellerID uuid.UUID) (models.SellerProfile, error) {
+	return m.next.GetSellerProfile(ctx, sellerID)
+}
+
 func (m *accessMiddleware) GetMyCars(ctx context.Context, id uuid.UUID) ([]models.MyCar, error) {
 	if err := m.checkRole(ctx, id); err != nil {
 		return nil, err

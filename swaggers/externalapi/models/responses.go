@@ -5,6 +5,11 @@ type ProfileResponse struct {
 	Data         Profile `json:"data"`
 }
 
+type SellerProfileResponse struct {
+	ResponseMeta `json:",inline"`
+	Data         SellerProfile `json:"data"`
+}
+
 type SettingsResponse struct {
 	ResponseMeta `json:",inline"`
 	Data         Settings `json:"data"`

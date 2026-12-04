@@ -22,6 +22,15 @@ type Profile struct {
 	Settings   Settings  `json:"settings"`
 }
 
+type SellerProfile struct {
+	UserID    uuid.UUID `json:"userId"`
+	Name      string    `json:"name"`
+	Surname   *string   `json:"surname"`
+	PhotoPath *string   `json:"photoPath"`
+	City      *string   `json:"city"`
+	Phone     *string   `json:"phone,omitempty"`
+}
+
 type Settings struct {
 	DarkMode    bool `json:"darkMode"`
 	PrivateData bool `json:"privateData"`

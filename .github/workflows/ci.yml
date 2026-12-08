@@ -30,5 +30,7 @@ jobs:
     permissions:
       contents: read
       packages: write
-    uses: ARM-auto-place/arm-auto-place/.github/workflows/docker-build.yml@v1
+    uses: ARM-auto-place/arm-auto-place/.github/workflows/docker-build.yml@master
+    with:
+      service-name: users
     secrets: inherit

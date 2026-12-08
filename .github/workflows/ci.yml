@@ -31,3 +31,4 @@ jobs:
       contents: read
       packages: write
     uses: ARM-auto-place/arm-auto-place/.github/workflows/docker-build.yml@v1
+    secrets: inherit

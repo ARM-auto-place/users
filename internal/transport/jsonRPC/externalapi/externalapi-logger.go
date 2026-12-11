@@ -42,6 +42,25 @@ func (m loggerExternalAPI) GetProfile(ctx context.Context, userID uuid.UUID) (pr
 	return m.next.GetProfile(ctx, userID)
 }
 
+func (m loggerExternalAPI) GetSellerProfile(ctx context.Context, sellerID uuid.UUID) (profile models.SellerProfile, err error) {
+	logger := log.Ctx(ctx).With().Str("service", "ExternalAPI").Str("method", "getSellerProfile").Logger()
+	defer func(_begin time.Time) {
+		logHandle := func(ev *zerolog.Event) {
+			fields := map[string]interface{}{
+				"method":  "externalAPI.getSellerProfile",
+				"request": viewer.Sprintf("%+v", requestExternalAPIGetSellerProfile{}),
+			}
+			ev.Fields(fields).Str("took", time.Since(_begin).String())
+		}
+		if err != nil {
+			logger.Error().Err(err).Func(logHandle).Msg("call getSellerProfile")
+			return
+		}
+		logger.Info().Func(logHandle).Msg("call getSellerProfile")
+	}(time.Now())
+	return m.next.GetSellerProfile(ctx, sellerID)
+}
+
 func (m loggerExternalAPI) GetMyCars(ctx context.Context, userID uuid.UUID) (cars []models.MyCar, err error) {
 	logger := log.Ctx(ctx).With().Str("service", "ExternalAPI").Str("method", "getMyCars").Logger()
 	defer func(_begin time.Time) {

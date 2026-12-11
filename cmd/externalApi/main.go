@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"log"
 	"net/http"
@@ -65,10 +66,7 @@ func main() {
 
 	storage := postgres.NewUsersStorage(users, cars)
 	svc := service.NewUsersService(logger, storage)
-	access := accessClient.New(cfg.AccessAddr, accessClient.ClientOption(jsonrpc.ClientHTTP(&http.Client{
-		Timeout: 5 * time.Second,
-	}))).InternalAPI()
-	svc = middlewares.NewAccessMiddleware(svc, access)
+	svc = middlewares.NewAccessMiddleware(svc, newAccessClient(cfg.AccessAddr))
 	app := externalapi.New(logger,
 		externalapi.SetReadBufferSize(cfg.MaxRequestHeaderSize),
 		externalapi.MaxBodySize(cfg.MaxRequestBodySize),
@@ -112,4 +110,17 @@ func main() {
 	case <-shutdown.Done():
 		err = shutdown.Err()
 	}
+}
+
+func newAccessClient(addr string) *accessClient.ClientInternalAPI {
+	return accessClient.New(addr,
+		accessClient.ClientOption(jsonrpc.ClientHTTP(&http.Client{Timeout: 5 * time.Second})),
+		accessClient.DecodeError(func(data json.RawMessage) error {
+			var rpcErr jsonrpc.RPCError
+			if err := json.Unmarshal(data, &rpcErr); err != nil {
+				return err
+			}
+			return &rpcErr
+		}),
+	).InternalAPI()
 }

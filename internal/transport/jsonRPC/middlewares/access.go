@@ -2,7 +2,10 @@ package middlewares
 
 import (
 	"context"
+	"errors"
 
+	"github.com/ARM-auto-place/access/pkg/client/transport/jsonrpc"
+	accessErrors "github.com/ARM-auto-place/access/pkg/models/errors"
 	externalapi "github.com/ARM-auto-place/users/pkg/interfaces/externalapi"
 	customErrors "github.com/ARM-auto-place/users/pkg/models/errors"
 	"github.com/ARM-auto-place/users/swaggers/externalapi/models"
@@ -62,7 +65,14 @@ func (m *accessMiddleware) checkRole(ctx context.Context, id uuid.UUID) error {
 		return customErrors.Unauthorized()
 	}
 	role, err := m.access.GetRole(ctx, id)
-	if err != nil || (role != "admin" && role != "owner") {
+	if err != nil {
+		var rpcErr *jsonrpc.RPCError
+		if errors.As(err, &rpcErr) && rpcErr.Code == accessErrors.CodeRoleNotFound {
+			return customErrors.Forbidden()
+		}
+		return customErrors.InternalServerError(err)
+	}
+	if role != "admin" && role != "owner" {
 		return customErrors.Forbidden()
 	}
 	return nil

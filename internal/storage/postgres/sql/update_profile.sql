@@ -1,6 +1,6 @@
 WITH patch AS (SELECT $2::jsonb AS fields),
 updated AS (
-    UPDATE users."user" AS u
+    UPDATE users.user AS u
     SET name        = COALESCE(p.fields ->> 'name', u.name),
         middle_name = CASE WHEN p.fields ? 'middleName' THEN p.fields ->> 'middleName' ELSE u.middle_name END,
         sure_name   = CASE WHEN p.fields ? 'surname' THEN p.fields ->> 'surname' ELSE u.sure_name END,

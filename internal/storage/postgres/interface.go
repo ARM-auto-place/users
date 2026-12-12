@@ -9,6 +9,7 @@ import (
 
 type UsersStorage interface {
 	GetProfile(context.Context, uuid.UUID) (models.Profile, error)
+	GetSellerProfile(context.Context, uuid.UUID) (models.SellerProfile, error)
 	GetMyCars(context.Context, uuid.UUID) ([]models.MyCar, error)
 	GetFavoriteCars(context.Context, uuid.UUID) ([]models.FavoriteCar, error)
 	UpdateProfile(context.Context, uuid.UUID, models.ProfilePatch) (models.Profile, error)

@@ -5,6 +5,9 @@ import _ "embed"
 //go:embed sql/select_profile.sql
 var sqlSelectProfile string
 
+//go:embed sql/select_seller_profile.sql
+var sqlSelectSellerProfile string
+
 //go:embed sql/update_profile.sql
 var sqlUpdateProfile string
 

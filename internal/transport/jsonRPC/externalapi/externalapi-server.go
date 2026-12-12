@@ -10,17 +10,19 @@ import (
 )
 
 type serverExternalAPI struct {
-	svc             externalapi.ExternalAPI
-	getProfile      ExternalAPIGetProfile
-	getMyCars       ExternalAPIGetMyCars
-	getFavoriteCars ExternalAPIGetFavoriteCars
-	updateProfile   ExternalAPIUpdateProfile
-	updateSettings  ExternalAPIUpdateSettings
+	svc              externalapi.ExternalAPI
+	getProfile       ExternalAPIGetProfile
+	getSellerProfile ExternalAPIGetSellerProfile
+	getMyCars        ExternalAPIGetMyCars
+	getFavoriteCars  ExternalAPIGetFavoriteCars
+	updateProfile    ExternalAPIUpdateProfile
+	updateSettings   ExternalAPIUpdateSettings
 }
 
 type MiddlewareSetExternalAPI interface {
 	Wrap(m MiddlewareExternalAPI)
 	WrapGetProfile(m MiddlewareExternalAPIGetProfile)
+	WrapGetSellerProfile(m MiddlewareExternalAPIGetSellerProfile)
 	WrapGetMyCars(m MiddlewareExternalAPIGetMyCars)
 	WrapGetFavoriteCars(m MiddlewareExternalAPIGetFavoriteCars)
 	WrapUpdateProfile(m MiddlewareExternalAPIUpdateProfile)
@@ -31,18 +33,20 @@ type MiddlewareSetExternalAPI interface {
 
 func newServerExternalAPI(svc externalapi.ExternalAPI) *serverExternalAPI {
 	return &serverExternalAPI{
-		getFavoriteCars: svc.GetFavoriteCars,
-		getMyCars:       svc.GetMyCars,
-		getProfile:      svc.GetProfile,
-		svc:             svc,
-		updateProfile:   svc.UpdateProfile,
-		updateSettings:  svc.UpdateSettings,
+		getFavoriteCars:  svc.GetFavoriteCars,
+		getMyCars:        svc.GetMyCars,
+		getProfile:       svc.GetProfile,
+		getSellerProfile: svc.GetSellerProfile,
+		svc:              svc,
+		updateProfile:    svc.UpdateProfile,
+		updateSettings:   svc.UpdateSettings,
 	}
 }
 
 func (srv *serverExternalAPI) Wrap(m MiddlewareExternalAPI) {
 	srv.svc = m(srv.svc)
 	srv.getProfile = srv.svc.GetProfile
+	srv.getSellerProfile = srv.svc.GetSellerProfile
 	srv.getMyCars = srv.svc.GetMyCars
 	srv.getFavoriteCars = srv.svc.GetFavoriteCars
 	srv.updateProfile = srv.svc.UpdateProfile
@@ -51,6 +55,10 @@ func (srv *serverExternalAPI) Wrap(m MiddlewareExternalAPI) {
 
 func (srv *serverExternalAPI) GetProfile(ctx context.Context, userID uuid.UUID) (profile models.Profile, err error) {
 	return srv.getProfile(ctx, userID)
+}
+
+func (srv *serverExternalAPI) GetSellerProfile(ctx context.Context, sellerID uuid.UUID) (profile models.SellerProfile, err error) {
+	return srv.getSellerProfile(ctx, sellerID)
 }
 
 func (srv *serverExternalAPI) GetMyCars(ctx context.Context, userID uuid.UUID) (cars []models.MyCar, err error) {
@@ -71,6 +79,10 @@ func (srv *serverExternalAPI) UpdateSettings(ctx context.Context, userID uuid.UU
 
 func (srv *serverExternalAPI) WrapGetProfile(m MiddlewareExternalAPIGetProfile) {
 	srv.getProfile = m(srv.getProfile)
+}
+
+func (srv *serverExternalAPI) WrapGetSellerProfile(m MiddlewareExternalAPIGetSellerProfile) {
+	srv.getSellerProfile = m(srv.getSellerProfile)
 }
 
 func (srv *serverExternalAPI) WrapGetMyCars(m MiddlewareExternalAPIGetMyCars) {

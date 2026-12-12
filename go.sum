@@ -1,5 +1,7 @@
 github.com/ARM-auto-place/access v0.0.0 h1:/8HSVb70NJao8YgYDKNwByCWdtjndRhNpzkaglqJ810=
 github.com/ARM-auto-place/access v0.0.0/go.mod h1:3EHLrKAW/i/GsBGGHtVAIJIBwzjmzNWPX1EZZsHGFxM=
+github.com/ARM-auto-place/access v0.0.1 h1:yycuYklRJ3naPbkmwi4Ea4MNpwnIsUNjgh0SVTthft0=
+github.com/ARM-auto-place/access v0.0.1/go.mod h1:3EHLrKAW/i/GsBGGHtVAIJIBwzjmzNWPX1EZZsHGFxM=
 github.com/caarlos0/env/v10 v10.0.0 h1:yIHUBZGsyqCnpTkbjk8asUlx6RFhhEs+h7TOBdgdzXA=
 github.com/caarlos0/env/v10 v10.0.0/go.mod h1:ZfulV76NvVPw3tm591U4SwL3Xx9ldzBP9aGxzeN7G18=
 github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=

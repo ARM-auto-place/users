@@ -2,6 +2,8 @@ package errors
 
 import "net/http"
 
+const CodeCarOwnerNotFound = 1001
+
 type Error struct {
 	status int
 	code   string
@@ -28,6 +30,10 @@ func Forbidden() *Error {
 
 func ProfileNotFound() *Error {
 	return &Error{status: http.StatusNotFound, code: "profileNotFound", reason: "profile not found"}
+}
+
+func CarOwnerNotFound() *Error {
+	return &Error{status: http.StatusNotFound, code: "carOwnerNotFound", reason: "car owner not found"}
 }
 
 func InternalServerError(cause error) *Error {

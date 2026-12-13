@@ -8,7 +8,6 @@ import (
 
 	commonErrors "github.com/ARM-auto-place/users/internal/models/errors"
 	"github.com/ARM-auto-place/users/internal/storage/postgres"
-	externalapi "github.com/ARM-auto-place/users/pkg/interfaces/externalapi"
 	customErrors "github.com/ARM-auto-place/users/pkg/models/errors"
 	"github.com/ARM-auto-place/users/swaggers/externalapi/models"
 	"github.com/google/uuid"
@@ -20,7 +19,7 @@ type usersService struct {
 	storage postgres.UsersStorage
 }
 
-func NewUsersService(logger zerolog.Logger, storage postgres.UsersStorage) externalapi.ExternalAPI {
+func NewUsersService(logger zerolog.Logger, storage postgres.UsersStorage) *usersService {
 	return &usersService{logger: logger, storage: storage}
 }
 
@@ -36,6 +35,15 @@ func (s *usersService) GetSellerProfile(ctx context.Context, sellerID uuid.UUID)
 
 	profile, err := s.storage.GetSellerProfile(ctx, sellerID)
 	return profile, s.storageError(ctx, "get seller profile", err)
+}
+
+func (s *usersService) GetCarOwner(ctx context.Context, carID uuid.UUID) (models.SellerProfile, error) {
+	if carID == uuid.Nil {
+		return models.SellerProfile{}, customErrors.BadRequest("carID must contain a valid UUID")
+	}
+
+	profile, err := s.storage.GetCarOwner(ctx, carID)
+	return profile, s.storageError(ctx, "get car owner", err)
 }
 
 func (s *usersService) GetMyCars(ctx context.Context, id uuid.UUID) ([]models.MyCar, error) {
@@ -70,6 +78,8 @@ func (s *usersService) storageError(ctx context.Context, operation string, err e
 		return nil
 	case errors.Is(err, commonErrors.ErrProfileNotFound):
 		return customErrors.ProfileNotFound()
+	case errors.Is(err, commonErrors.ErrCarOwnerNotFound):
+		return customErrors.CarOwnerNotFound()
 	default:
 		logger := zerolog.Ctx(ctx)
 		if logger.GetLevel() == zerolog.Disabled {

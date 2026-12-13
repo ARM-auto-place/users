@@ -19,6 +19,7 @@ import (
 	"github.com/ARM-auto-place/users/internal/storage/postgres"
 	customhandlers "github.com/ARM-auto-place/users/internal/transport/custom-handels"
 	"github.com/ARM-auto-place/users/internal/transport/jsonRPC/externalapi"
+	"github.com/ARM-auto-place/users/internal/transport/jsonRPC/internalapi"
 	"github.com/ARM-auto-place/users/internal/transport/jsonRPC/middlewares"
 	"github.com/gofiber/fiber/v2/middleware/cors"
 	"github.com/joho/godotenv"
@@ -66,7 +67,7 @@ func main() {
 
 	storage := postgres.NewUsersStorage(users, cars)
 	svc := service.NewUsersService(logger, storage)
-	svc = middlewares.NewAccessMiddleware(svc, newAccessClient(cfg.AccessAddr))
+	externalSvc := middlewares.NewAccessMiddleware(svc, newAccessClient(cfg.AccessAddr))
 	app := externalapi.New(logger,
 		externalapi.SetReadBufferSize(cfg.MaxRequestHeaderSize),
 		externalapi.MaxBodySize(cfg.MaxRequestBodySize),
@@ -80,8 +81,9 @@ func main() {
 			AllowCredentials: true,
 		})),
 		externalapi.Use(customhandlers.LogRequests),
+		externalapi.Service(internalapi.New(svc, cfg.WriteTimeout)),
 		externalapi.Use(customhandlers.JSONRequests),
-		externalapi.ExternalAPI(externalapi.NewExternalAPI(svc)),
+		externalapi.ExternalAPI(externalapi.NewExternalAPI(externalSvc)),
 	)
 	app.ServeHealth(cfg.HealthBind, map[string]string{"status": "ok"})
 

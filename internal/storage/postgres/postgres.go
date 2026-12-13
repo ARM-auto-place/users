@@ -46,6 +46,26 @@ func (s *storage) GetSellerProfile(ctx context.Context, id uuid.UUID) (profile m
 	return profile, nil
 }
 
+func (s *storage) GetCarOwner(ctx context.Context, carID uuid.UUID) (models.SellerProfile, error) {
+	ctx, cancel := context.WithTimeout(ctx, defaultTimeout)
+	defer cancel()
+
+	var userID uuid.UUID
+	err := s.cars.GetMasterConn().QueryRow(ctx, sqlSelectCarOwnerID, carID).Scan(&userID)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return models.SellerProfile{}, commonErrors.ErrCarOwnerNotFound
+	}
+	if err != nil {
+		return models.SellerProfile{}, fmt.Errorf("get car owner ID: postgres: %w", err)
+	}
+
+	profile, err := s.GetSellerProfile(ctx, userID)
+	if errors.Is(err, commonErrors.ErrProfileNotFound) {
+		return models.SellerProfile{}, commonErrors.ErrCarOwnerNotFound
+	}
+	return profile, err
+}
+
 func (s *storage) UpdateProfile(ctx context.Context, id uuid.UUID, patch models.ProfilePatch) (models.Profile, error) {
 	payload, err := json.Marshal(patch)
 	if err != nil {

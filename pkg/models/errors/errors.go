@@ -16,6 +16,18 @@ func (e *Error) Unwrap() error         { return e.cause }
 func (e *Error) GetStatusCode() int    { return e.status }
 func (e *Error) GetPublicText() string { return "users.errors." + e.code }
 
+// Code supplies the JSON-RPC error code used by the generated transport.
+func (e *Error) Code() int {
+	switch e.code {
+	case "badRequest":
+		return -32602
+	case "carOwnerNotFound":
+		return CodeCarOwnerNotFound
+	default:
+		return -32603
+	}
+}
+
 func BadRequest(reason string) *Error {
 	return &Error{status: http.StatusBadRequest, code: "badRequest", reason: reason}
 }

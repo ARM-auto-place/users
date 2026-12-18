@@ -23,7 +23,7 @@ jobs:
     uses: ARM-auto-place/arm-auto-place/.github/workflows/go-ci.yml@v0.0.1
     with:
       go-version: "1.26"
-  
+
   docker:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: go-ci
@@ -31,11 +31,14 @@ jobs:
       matrix:
         include:
           - service-name: users
-            dockerfile: Dockerfile
+            dockerfile: Dockerfile.externalapi
+          - service-name: users-internalapi
+            dockerfile: Dockerfile.internalapi
     permissions:
       contents: read
       packages: write
     uses: ARM-auto-place/arm-auto-place/.github/workflows/docker-build.yml@v0.0.1
     with:
-      service-name: users
+      service-name: ${{ matrix.service-name }}
+      dockerfile: ${{ matrix.dockerfile }}
     secrets: inherit

@@ -1,6 +1,7 @@
 package config
 
 import (
+	"errors"
 	"fmt"
 	"net/url"
 	"os"
@@ -8,6 +9,7 @@ import (
 	"time"
 
 	"github.com/caarlos0/env/v10"
+	"github.com/joho/godotenv"
 	"github.com/rs/zerolog"
 )
 
@@ -24,14 +26,12 @@ type PostgresConfig struct {
 	PasswordRO      string        `env:"PG_REPLICA_PASSWORD"`
 }
 
-type Config struct {
-	ServiceName    string   `env:"SERVICE_NAME" envDefault:"users"`
-	LogLevel       string   `env:"LOGGER_LEVEL" envDefault:"info"`
-	LogFormat      string   `env:"LOGGER_FORMAT"`
-	ServiceBind    string   `env:"BIND_ADDR" envDefault:":8083"`
-	HealthBind     string   `env:"BIND_HEALTH" envDefault:":9091"`
-	AccessAddr     string   `env:"ACCESS_ADDRES,required"`
-	AllowedOrigins []string `env:"ALLOWED_ORIGINS" envSeparator:","`
+type ServerConfig struct {
+	ServiceName string `env:"SERVICE_NAME"`
+	LogLevel    string `env:"LOGGER_LEVEL" envDefault:"info"`
+	LogFormat   string `env:"LOGGER_FORMAT"`
+	ServiceBind string `env:"BIND_ADDR"`
+	HealthBind  string `env:"BIND_HEALTH" envDefault:":9091"`
 
 	MaxRequestBodySize   int           `env:"MAX_REQUEST_BODY_SIZE" envDefault:"16384"`
 	MaxRequestHeaderSize int           `env:"MAX_REQUEST_HEADER_SIZE" envDefault:"16384"`
@@ -43,9 +43,36 @@ type Config struct {
 	Cars  PostgresConfig `envPrefix:"CARS_"`
 }
 
+type Config struct {
+	ServerConfig
+	AccessAddr     string   `env:"ACCESS_ADDRES,required"`
+	AllowedOrigins []string `env:"ALLOWED_ORIGINS" envSeparator:","`
+}
+
+type InternalConfig struct {
+	ServerConfig
+	MetricsBind string `env:"BIND_METRICS" envDefault:":9090"`
+	MetricsPath string `env:"METRICS_PATH" envDefault:"/metrics"`
+}
+
+func load(cfg any) error {
+	if err := godotenv.Load(); err != nil && !errors.Is(err, os.ErrNotExist) {
+		return err
+	}
+	return env.Parse(cfg)
+}
+
+func InternalValues() (InternalConfig, error) {
+	cfg := InternalConfig{ServerConfig: ServerConfig{ServiceName: "users-api-internal", ServiceBind: ":9000"}}
+	if err := load(&cfg); err != nil {
+		return InternalConfig{}, err
+	}
+	return cfg, nil
+}
+
 func Values() (Config, error) {
-	var cfg Config
-	if err := env.Parse(&cfg); err != nil {
+	cfg := Config{ServerConfig: ServerConfig{ServiceName: "users", ServiceBind: ":8083"}}
+	if err := load(&cfg); err != nil {
 		return Config{}, err
 	}
 	accessURL, err := url.Parse(cfg.AccessAddr)
@@ -58,7 +85,7 @@ func Values() (Config, error) {
 	return cfg, nil
 }
 
-func (cfg Config) Logger() zerolog.Logger {
+func (cfg ServerConfig) Logger() zerolog.Logger {
 	level, err := zerolog.ParseLevel(cfg.LogLevel)
 	if err != nil {
 		level = zerolog.InfoLevel

@@ -8,7 +8,6 @@ import (
 
 	commonErrors "github.com/ARM-auto-place/users/internal/models/errors"
 	"github.com/ARM-auto-place/users/internal/storage/postgres"
-	externalapi "github.com/ARM-auto-place/users/pkg/interfaces/externalapi"
 	customErrors "github.com/ARM-auto-place/users/pkg/models/errors"
 	"github.com/ARM-auto-place/users/swaggers/externalapi/models"
 	"github.com/google/uuid"
@@ -20,13 +19,13 @@ type usersService struct {
 	storage postgres.UsersStorage
 }
 
-func NewUsersService(logger zerolog.Logger, storage postgres.UsersStorage) externalapi.ExternalAPI {
+func NewUsersService(logger zerolog.Logger, storage postgres.UsersStorage) *usersService {
 	return &usersService{logger: logger, storage: storage}
 }
 
 func (s *usersService) GetProfile(ctx context.Context, id uuid.UUID) (models.Profile, error) {
 	profile, err := s.storage.GetProfile(ctx, id)
-	return profile, s.storageError(ctx, "get profile", err)
+	return profile, storageError(ctx, s.logger, "get profile", err)
 }
 
 func (s *usersService) GetSellerProfile(ctx context.Context, sellerID uuid.UUID) (models.SellerProfile, error) {
@@ -35,17 +34,17 @@ func (s *usersService) GetSellerProfile(ctx context.Context, sellerID uuid.UUID)
 	}
 
 	profile, err := s.storage.GetSellerProfile(ctx, sellerID)
-	return profile, s.storageError(ctx, "get seller profile", err)
+	return profile, storageError(ctx, s.logger, "get seller profile", err)
 }
 
 func (s *usersService) GetMyCars(ctx context.Context, id uuid.UUID) ([]models.MyCar, error) {
 	cars, err := s.storage.GetMyCars(ctx, id)
-	return cars, s.storageError(ctx, "get my cars", err)
+	return cars, storageError(ctx, s.logger, "get my cars", err)
 }
 
 func (s *usersService) GetFavoriteCars(ctx context.Context, id uuid.UUID) ([]models.FavoriteCar, error) {
 	cars, err := s.storage.GetFavoriteCars(ctx, id)
-	return cars, s.storageError(ctx, "get favorite cars", err)
+	return cars, storageError(ctx, s.logger, "get favorite cars", err)
 }
 
 func (s *usersService) UpdateProfile(ctx context.Context, id uuid.UUID, patch models.ProfilePatch) (models.Profile, error) {
@@ -53,7 +52,7 @@ func (s *usersService) UpdateProfile(ctx context.Context, id uuid.UUID, patch mo
 		return models.Profile{}, err
 	}
 	profile, err := s.storage.UpdateProfile(ctx, id, patch)
-	return profile, s.storageError(ctx, "update profile", err)
+	return profile, storageError(ctx, s.logger, "update profile", err)
 }
 
 func (s *usersService) UpdateSettings(ctx context.Context, id uuid.UUID, patch models.SettingsPatch) (models.Settings, error) {
@@ -61,19 +60,21 @@ func (s *usersService) UpdateSettings(ctx context.Context, id uuid.UUID, patch m
 		return models.Settings{}, customErrors.BadRequest("at least one setting is required")
 	}
 	settings, err := s.storage.UpdateSettings(ctx, id, patch)
-	return settings, s.storageError(ctx, "update settings", err)
+	return settings, storageError(ctx, s.logger, "update settings", err)
 }
 
-func (s *usersService) storageError(ctx context.Context, operation string, err error) error {
+func storageError(ctx context.Context, fallback zerolog.Logger, operation string, err error) error {
 	switch {
 	case err == nil:
 		return nil
 	case errors.Is(err, commonErrors.ErrProfileNotFound):
 		return customErrors.ProfileNotFound()
+	case errors.Is(err, commonErrors.ErrCarOwnerNotFound):
+		return customErrors.CarOwnerNotFound()
 	default:
 		logger := zerolog.Ctx(ctx)
 		if logger.GetLevel() == zerolog.Disabled {
-			logger = &s.logger
+			logger = &fallback
 		}
 		logger.Error().Str("operation", operation).Type("errorType", err).Msg("storage operation failed")
 		return customErrors.InternalServerError(err)

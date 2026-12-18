@@ -1,0 +1,135 @@
+openapi: 3.0.0
+info:
+    title: Users Internal API
+    version: 1.0.0
+servers:
+    - url: /
+paths:
+    /internalUsersAPI/getCarOwner:
+        post:
+            tags:
+                - InternalUsersAPI
+            summary: Получить данные владельца автомобиля
+            description: 'Профиль владельца по ID автомобиля. Скрытый номер телефона отсутствует в ответе. Ошибки JSON-RPC: -32602 — некорректный carID, 1001 — владелец не найден, -32603 — внутренняя ошибка.'
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            required:
+                                - id
+                                - jsonrpc
+                                - params
+                            properties:
+                                id:
+                                    example: 1
+                                    oneOf:
+                                        - type: number
+                                        - type: string
+                                          format: uuid
+                                jsonrpc:
+                                    type: string
+                                    example: "2.0"
+                                params:
+                                    $ref: '#/components/schemas/requestInternalUsersAPIGetCarOwner'
+            responses:
+                "200":
+                    description: Successful operation
+                    content:
+                        application/json:
+                            schema:
+                                oneOf:
+                                    - type: object
+                                      required:
+                                        - id
+                                        - jsonrpc
+                                        - result
+                                      properties:
+                                        id:
+                                            example: 1
+                                            oneOf:
+                                                - type: number
+                                                - type: string
+                                                  format: uuid
+                                        jsonrpc:
+                                            type: string
+                                            example: "2.0"
+                                        result:
+                                            $ref: '#/components/schemas/responseInternalUsersAPIGetCarOwner'
+                                    - type: object
+                                      required:
+                                        - id
+                                        - jsonrpc
+                                        - error
+                                      properties:
+                                        error:
+                                            type: object
+                                            properties:
+                                                code:
+                                                    type: number
+                                                    format: int32
+                                                    example: -32603
+                                                data:
+                                                    type: object
+                                                    nullable: true
+                                                message:
+                                                    type: string
+                                                    example: not found
+                                        id:
+                                            example: 1
+                                            oneOf:
+                                                - type: number
+                                                - type: string
+                                                  format: uuid
+                                        jsonrpc:
+                                            type: string
+                                            example: "2.0"
+components:
+    schemas:
+        models.SellerProfile:
+            type: object
+            required:
+                - userId
+                - name
+                - surname
+                - photoPath
+                - city
+            properties:
+                city:
+                    oneOf:
+                        - type: string
+                        - nullable: true
+                name:
+                    type: string
+                phone:
+                    oneOf:
+                        - type: string
+                        - nullable: true
+                photoPath:
+                    oneOf:
+                        - type: string
+                        - nullable: true
+                surname:
+                    oneOf:
+                        - type: string
+                        - nullable: true
+                userId:
+                    type: string
+                    format: uuid
+        requestInternalUsersAPIGetCarOwner:
+            type: object
+            required:
+                - carID
+            properties:
+                carID:
+                    type: string
+                    format: uuid
+            description: 'Профиль владельца по ID автомобиля. Скрытый номер телефона отсутствует в ответе. Ошибки JSON-RPC: -32602 — некорректный carID, 1001 — владелец не найден, -32603 — внутренняя ошибка.'
+        responseInternalUsersAPIGetCarOwner:
+            type: object
+            required:
+                - profile
+            properties:
+                profile:
+                    $ref: '#/components/schemas/models.SellerProfile'
+            description: 'Профиль владельца по ID автомобиля. Скрытый номер телефона отсутствует в ответе. Ошибки JSON-RPC: -32602 — некорректный carID, 1001 — владелец не найден, -32603 — внутренняя ошибка.'
